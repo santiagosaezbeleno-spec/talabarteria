@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Catálogo — Talabartería Artesanal</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <!-- Estilos propios -->
+  <link href="css/styles.css" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ══════════════════════════ NAVBAR ══════════════════════════════════ -->
+<nav id="navbar" class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <div class="brand-icon"><i class="bi bi-scissors"></i></div>
+      Talabartería Artesanal
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link active" href="catalogo.html">Catálogo</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#nosotros">Nosotros</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#servicios">Servicios</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#contacto">Contacto</a></li>
+      </ul>
+      <!-- Botón carrito -->
+      <button onclick="openCart()" style="background:var(--naranja);border:none;color:#fff;border-radius:2px;padding:0.45rem 1rem;font-size:0.85rem;font-weight:700;letter-spacing:0.04em;cursor:pointer;position:relative;margin-left:1rem;">
+        <i class="bi bi-cart3" style="font-size:1.1rem;"></i>
+        <span id="cartBadge" style="display:none;position:absolute;top:-7px;right:-7px;background:#c0392b;color:#fff;border-radius:50%;width:20px;height:20px;font-size:0.7rem;line-height:20px;text-align:center;font-weight:700;">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════ HERO CATÁLOGO ═══════════════════════════ -->
+<div class="catalog-hero">
+  <div class="container">
+    <p class="section-label" style="color:var(--naranja);"><i class="bi bi-grid-3x3-gap-fill me-1"></i>Nuestros Productos</p>
+    <h1 class="catalog-hero-title">Catálogo de Productos</h1>
+    <p style="color:rgba(245,236,215,0.8);font-size:1rem;max-width:540px;line-height:1.7;">
+      Artículos de cuero fabricados a mano para el trabajo en el campo y la práctica ecuestre.
+      Encuentra el modelo que necesitas y contáctanos.
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════════════════ CATÁLOGO PRINCIPAL ══════════════════════ -->
+<section id="catalogo" style="padding:60px 0 80px;background:var(--crema);min-height:80vh;">
+  <div class="container">
+
+    <!-- Filtros + solicitar -->
+    <div class="row align-items-center mb-4 g-3">
+      <div class="col-lg-8">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-filter="all">Todos</button>
+          <button class="filter-tab" data-filter="sillas">Sillas de Montar</button>
+          <button class="filter-tab" data-filter="riendas">Riendas</button>
+          <button class="filter-tab" data-filter="frenos">Frenos y Bocados</button>
+          <button class="filter-tab" data-filter="accesorios">Accesorios</button>
+        </div>
+      </div>
+      <div class="col-lg-4 d-flex justify-content-lg-end">
+        <a href="index.html#contacto" class="btn-primary-custom">Solicitar Producto</a>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="row g-4" id="productGrid">
+
+      <!-- ════ SILLAS ════ -->
+
+      <!-- P1: Silla Vaquera -->
+      <div class="col-md-6 col-lg-3 product-item fade-up" data-category="sillas">
+        <div class="product-card">
+          <div class="position-relative">
+            <!-- Slider con 2 imágenes -->
+            <div class="prod-slider" id="slider-p1">
+              <div class="prod-slide active"><img src="img/silla.jpg"  alt="Silla Vaquera Café Oscuro" width:520px; height:520px;></div>
+              <div class="prod-slide">       <img src="img/silla2.jpg" alt="Silla Vaquera Café Claro"></div>
+              <button class="slider-prev" onclick="sliderMove('slider-p1',-1)"><i class="bi bi-chevron-left"></i></button>
+              <button class="slider-next" onclick="sliderMove('slider-p1', 1)"><i class="bi bi-chevron-right"></i></button>
+              <div class="slider-dots" id="dots-slider-p1">
+                <span class="sdot active" onclick="sliderGo('slider-p1',0)"></span>
+                <span class="sdot"        onclick="sliderGo('slider-p1',1)"></span>
+              </div>
+            </div>
+            <span class="product-badge">Sillas</span>
+          </div>
+          <div class="product-body">
+            <h5 class="product-name">Silla Vaquera Tradicional</h5>
+            <p class="product-desc">Cuero curtido artesanal. Ideal para trabajo ganadero y jornadas largas. Disponible en 2 tonos.</p>
+            <div class="product-price">$850.000</div>
+            <button class="btn-card"
+              onclick="openProduct('Silla Vaquera Tradicional','Cuero curtido artesanal para trabajo ganadero y jornadas largas. Confort y durabilidad garantizados. Disponible en café oscuro y café claro. Tallas S, M, L.','$850.000','sillas',['img/silla.jpg','img/silla2.jpg'])">
+              Ver Detalle
+            </button>
+            <button class="btn-cart" onclick="addToCart('slider-p1','Silla Vaquera Tradicional','$850.000')">
+              <i class="bi bi-cart-plus me-1"></i>Añadir al carrito
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- P2: Silla Inglesa -->
+      <div class="col-md-6 col-lg-3 product-item fade-up" data-category="sillas">
+        <div class="product-card">
+          <div class="position-relative">
+            <div class="prod-slider" id="slider-p2">
+              <div class="prod-slide active"><img src="img/silla3.jpg" alt="Silla Inglesa Oscura"></div>
+              <div class="prod-slide">       <img src="img/silla2.jpg" alt="Silla Inglesa Clara"></div>
+              <button class="slider-prev" onclick="sliderMove('slider-p2',-1)"><i class="bi bi-chevron-left"></i></button>
+              <button class="slider-next" onclick="sliderMove('slider-p2', 1)"><i class="bi bi-chevron-right"></i></button>
+              <div class="slider-dots" id="dots-slider-p2">
+                <span class="sdot active" onclick="sliderGo('slider-p2',0)"></span>
+                <span class="sdot"        onclick="sliderGo('slider-p2',1)"></span>
+              </div>
+            </div>
+            <span class="product-badge">Sillas</span>
+          </div>
+          <div class="product-body">
+            <h5 class="product-name">Silla Inglesa de Salto</h5>
+            <p class="product-desc">Cuero plena flor, diseño ergonómico, liviana y resistente. Estándares internacionales.</p>
+            <div class="product-price">$1.200.000</div>
+            <button class="btn-card"
+              onclick="openProduct('Silla Inglesa de Salto','Cuero plena flor. Diseño ergonómico, liviana y resistente con estándares internacionales. Incluye forro. Disponible en negro y café.','$1.200.000','sillas',['img/silla3.jpg','img/silla2.jpg'])">
+              Ver Detalle
+            </button>
+            <button class="btn-cart" onclick="addToCart('slider-p2','Silla Inglesa de Salto','$1.200.000')">
+              <i class="bi bi-cart-plus me-1"></i>Añadir al carrito
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════ RIENDAS ════ -->
+
+      <!-- P3: Riendas Trenzadas -->
+      <div class="col-md-6 col-lg-3 product-item fade-up" data-category="riendas">
+        <div class="product-card">
+          <div class="position-relative">
+            <div class="prod-slider" id="slider-p3">
+              <div class="prod-slide active"><img src="img/rienda.jpg"  alt="Riendas Cuero Natural"></div>
+              <div class="prod-slide">       <img src="img/rienda2.jpg" alt="Riendas Cuero Oscuro"></div>
+              <button class="slider-prev" onclick="sliderMove('slider-p3',-1)"><i class="bi bi-chevron-left"></i></button>
+              <button class="slider-next" onclick="sliderMove('slider-p3', 1)"><i class="bi bi-chevron-right"></i></button>
+              <div class="slider-dots" id="dots-slider-p3">
+                <span class="sdot active" onclick="sliderGo('slider-p3',0)"></span>
+                <span class="sdot"        onclick="sliderGo('slider-p3',1)"></span>
+              </div>
+            </div>
+            <span class="product-badge">Riendas</span>
+          </div>
+          <div class="product-body">
+            <h5 class="product-name">Riendas Trenzadas Cuero</h5>
+            <p class="product-desc">Trenzadas a mano. Alta resistencia y agarre cómodo. Terminación en herraje plateado.</p>
+            <div class="product-price">$180.000</div>
+            <button class="btn-card"
+              onclick="openProduct('Riendas Trenzadas Cuero','Trenzadas a mano. Alta resistencia y agarre cómodo. Terminación en herraje plateado. Par completo. Disponible en natural y oscuro.','$180.000','riendas',['img/rienda.jpg','img/rienda2.jpg'])">
+              Ver Detalle
+            </button>
+            <button class="btn-cart" onclick="addToCart('slider-p3','Riendas Trenzadas Cuero','$180.000')">
+              <i class="bi bi-cart-plus me-1"></i>Añadir al carrito
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- P4: Cabestro -->
+      <div class="col-md-6 col-lg-3 product-item fade-up" data-category="riendas">
+        <div class="product-card">
+          <div class="position-relative">
+            <div class="prod-slider" id="slider-p4">
+              <div class="prod-slide active"><img src="img/cabestro.jpg" alt="Cabestro Premium"></div>
+              <div class="prod-slide">       <img src="img/rienda.jpg"   alt="Cabestro Clásico"></div>
+              <button class="slider-prev" onclick="sliderMove('slider-p4',-1)"><i class="bi bi-chevron-left"></i></button>
+              <button class="slider-next" onclick="sliderMove('slider-p4', 1)"><i class="bi bi-chevron-right"></i></button>
+              <div class="slider-dots" id="dots-slider-p4">
+                <span class="sdot active" onclick="sliderGo('slider-p4',0)"></span>
+                <span class="sdot"        onclick="sliderGo('slider-p4',1)"></span>
+              </div>
+            </div>
+            <span class="product-badge">Riendas</span>
+          </div>
+          <div class="product-body">
+            <h5 class="product-name">Cabestro Cuero Premium</h5>
+            <p class="product-desc">Cuero de primera con herraje niquelado. Ajustable para caballos de todos los tamaños.</p>
+            <div class="product-price">$145.000</div>
+            <button class="btn-card"
+              onclick="openProduct('Cabestro Cuero Premium','Cuero de primera con herraje niquelado. Ajustable para caballos de todos los tamaños. Incluye cuerda de guía.','$145.000','riendas',['img/cabestro.jpg','img/rienda.jpg'])">
+              Ver Detalle
+            </button>
+            <button class="btn-cart" onclick="addToCart('slider-p4','Cabestro Cuero Premium','$145.000')">
+              <i class="bi bi-cart-plus me-1"></i>Añadir al carrito
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════ FRENOS ════ -->
+
+      <!-- P5: Freno Pelham -->
+      <div class="col-md-6 col-lg-3 product-item fade-up" data-category="frenos">
+        <div class="product-card">
+          <div class="position-relative">
+            <div class="prod-slider" id="slider-p5">
+              <div class="prod-slide active"><img src="img/freno.jpg"  alt="Freno Pelham Café"></div>
+              <div class="prod-slide">       <img src="img/freno2.jpg" alt="Freno Pelham Negro"></div>
+              <button class="slider-prev" onclick="sliderMove('slider-p5',-1)"><i class="bi bi-chevron-left"></i></button>
+              <button class="slider-next" onclick="sliderMove('slider-p5', 1)"><i class="bi bi-chevron-right"></i></button>
+              <div class="slider-dots" id="dots-slider-p5">
+                <span class="sdot active" onclick="sliderGo('slider-p5',0)"></span>
+                <span class="sdot"        onclick="sliderGo('slider-p5',1)"></span>
+              </div>
+            </div>
+            <span class="product-badge">Frenos</span>
+          </div>
+          <div class="product-body">
+            <h5 class="product-name">Freno Pelham Cuero</h5>
+            <p class="product-desc">Bocado pelham con cabezada de cuero y monturas ajustables. Acero inoxidable.</p>
+            <div class="product-price">$320.000</div>
+            <button class="btn-card"
+              onclick="openProduct('Freno Pelham Cuero','Bocado pelham con cabezada de cuero y monturas ajustables. Herraje en acero inoxidable. Compatible con todas las razas. Disponible en café y negro.','$320.000','frenos',['img/freno.jpg','img/freno2.jpg'])">
+              Ver Detalle
+            </button>
+            <button class="btn-cart" onclick="addToCart('slider-p5','Freno Pelham Cuero','$320.000')">
+              <i class="bi bi-cart-plus me-1"></i>Añadir al carrito
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════ ACCESORIOS ════ -->
+
+      <!-- P6: Estribos -->
+      <div class="col-md-6 col-lg-3 product-item fade-up" data-category="accesorios">
+        <div class="product-card">
+          <div class="position-relative">
+            <div class="prod-slider" id="slider-p6">
+              <div class="prod-slide active"><img src="img/estribo.jpg"  alt="Estribos Naranja"></div>
+              <div class="prod-slide">       <img src="img/estribo2.jpg" alt="Estribos Oscuro"></div>
+              <button class="slider-prev" onclick="sliderMove('slider-p6',-1)"><i class="bi bi-chevron-left"></i></button>
+              <button class="slider-next" onclick="sliderMove('slider-p6', 1)"><i class="bi bi-chevron-right"></i></button>
+              <div class="slider-dots" id="dots-slider-p6">
+                <span class="sdot active" onclick="sliderGo('slider-p6',0)"></span>
+                <span class="sdot"        onclick="sliderGo('slider-p6',1)"></span>
+              </div>
+            </div>
+            <span class="product-badge">Accesorios</span>
+          </div>
+          <div class="product-body">
+            <h5 class="product-name">Estribos con Faldón</h5>
+            <p class="product-desc">Faldón de cuero grueso y base antideslizante. Ideales para jornadas largas.</p>
+            <div class="product-price">$240.000</div>
+            <button class="btn-card"
+              onclick="openProduct('Estribos con Faldón','Faldón de cuero grueso y base antideslizante. Ideales para jornadas largas. Par completo con correas incluidas. Disponible en naranja y oscuro.','$240.000','accesorios',['img/estribo.jpg','img/estribo2.jpg'])">
+              Ver Detalle
+            </button>
+            <button class="btn-cart" onclick="addToCart('slider-p6','Estribos con Faldón','$240.000')">
+              <i class="bi bi-cart-plus me-1"></i>Añadir al carrito
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- P7: Cinturón -->
+      <div class="col-md-6 col-lg-3 product-item fade-up" data-category="accesorios">
+        <div class="product-card">
+          <div class="position-relative">
+            <div class="prod-slider" id="slider-p7">
+              <div class="prod-slide active"><img src="img/cinturon.jpg"  alt="Cinturón Café"></div>
+              <div class="prod-slide">       <img src="img/cinturon2.jpg" alt="Cinturón Oscuro"></div>
+              <button class="slider-prev" onclick="sliderMove('slider-p7',-1)"><i class="bi bi-chevron-left"></i></button>
+              <button class="slider-next" onclick="sliderMove('slider-p7', 1)"><i class="bi bi-chevron-right"></i></button>
+              <div class="slider-dots" id="dots-slider-p7">
+                <span class="sdot active" onclick="sliderGo('slider-p7',0)"></span>
+                <span class="sdot"        onclick="sliderGo('slider-p7',1)"></span>
+              </div>
+            </div>
+            <span class="product-badge">Accesorios</span>
+          </div>
+          <div class="product-body">
+            <h5 class="product-name">Cinturón Ganadero Ancho</h5>
+            <p class="product-desc">Cuero curtido vegetal, 6 cm de ancho con hebilla de hierro forjado. Tallas S a XL.</p>
+            <div class="product-price">$95.000</div>
+            <button class="btn-card"
+              onclick="openProduct('Cinturón Ganadero Ancho','Cuero curtido vegetal, 6 cm ancho con hebilla de hierro forjado. Resistente al trabajo del campo. Tallas S a XL. Disponible en café y oscuro.','$95.000','accesorios',['img/cinturon.jpg','img/cinturon2.jpg'])">
+              Ver Detalle
+            </button>
+            <button class="btn-cart" onclick="addToCart('slider-p7','Cinturón Ganadero Ancho','$95.000')">
+              <i class="bi bi-cart-plus me-1"></i>Añadir al carrito
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- P8: Alforja -->
+      <div class="col-md-6 col-lg-3 product-item fade-up" data-category="accesorios">
+        <div class="product-card">
+          <div class="position-relative">
+            <div class="prod-slider" id="slider-p8">
+              <div class="prod-slide active"><img src="img/alforja.jpg"  alt="Alforja Clásica"></div>
+              <div class="prod-slide">       <img src="img/alforja2.jpg" alt="Alforja Oscura"></div>
+              <button class="slider-prev" onclick="sliderMove('slider-p8',-1)"><i class="bi bi-chevron-left"></i></button>
+              <button class="slider-next" onclick="sliderMove('slider-p8', 1)"><i class="bi bi-chevron-right"></i></button>
+              <div class="slider-dots" id="dots-slider-p8">
+                <span class="sdot active" onclick="sliderGo('slider-p8',0)"></span>
+                <span class="sdot"        onclick="sliderGo('slider-p8',1)"></span>
+              </div>
+            </div>
+            <span class="product-badge">Accesorios</span>
+          </div>
+          <div class="product-body">
+            <h5 class="product-name">Alforja de Cuero Doble</h5>
+            <p class="product-desc">Cuero grueso artesanal, cierre con correa y hebilla. Perfecta para viajes a caballo.</p>
+            <div class="product-price">$380.000</div>
+            <button class="btn-card"
+              onclick="openProduct('Alforja de Cuero Doble','Cuero grueso artesanal, cierre con correa y hebilla. Perfecta para jornadas de campo y viajes a caballo. Personalizable. Disponible en clásico y oscuro.','$380.000','accesorios',['img/alforja.jpg','img/alforja2.jpg'])">
+              Ver Detalle
+            </button>
+            <button class="btn-cart" onclick="addToCart('slider-p8','Alforja de Cuero Doble','$380.000')">
+              <i class="bi bi-cart-plus me-1"></i>Añadir al carrito
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /row -->
+  </div>
+</section>
+
+<!-- ══════════════════════════ FOOTER ══════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand"><i class="bi bi-scissors me-2" style="color:var(--naranja);"></i>Talabartería Artesanal</div>
+        <p class="footer-text mt-2">Fabricamos y reparamos artículos de cuero con tradición y calidad artesanal.</p>
+        <div class="footer-social mt-3">
+          <a href="https://facebook.com"  target="_blank"><i class="bi bi-facebook"></i></a>
+          <a href="https://instagram.com" target="_blank"><i class="bi bi-instagram"></i></a>
+          <a href="https://wa.me/573017016473" target="_blank"><i class="bi bi-whatsapp"></i></a>
+          <a href="https://twitter.com"   target="_blank"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-heading">Navegación</h6>
+        <a href="index.html"            class="footer-link">Inicio</a>
+        <a href="catalogo.html"         class="footer-link">Catálogo</a>
+        <a href="index.html#nosotros"   class="footer-link">Nosotros</a>
+        <a href="index.html#servicios"  class="footer-link">Servicios</a>
+        <a href="index.html#contacto"   class="footer-link">Contacto</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-heading">Categorías</h6>
+        <a href="catalogo.html" class="footer-link">Sillas de Montar</a>
+        <a href="catalogo.html" class="footer-link">Riendas</a>
+        <a href="catalogo.html" class="footer-link">Frenos y Bocados</a>
+        <a href="catalogo.html" class="footer-link">Accesorios</a>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="footer-heading">Ubicación</h6>
+        <p class="footer-text">Cra 11 #9-80, Barrio Bosque Centro<br>Sahagún – Córdoba – Colombia</p>
+        <p class="footer-text mt-2"><i class="bi bi-clock me-1" style="color:var(--naranja);"></i>Lun–Sáb: 8:00 am – 6:00 pm</p>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="d-flex flex-wrap justify-content-between align-items-center">
+      <p class="footer-copy mb-0">© 2026 Talabartería Artesanal. Todos los derechos reservados.</p>
+      <p class="footer-copy mb-0">Desarrollado por Santiago Saez Beleño — Desarrollo Web · Universidad de Córdoba</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll top -->
+<button id="scrollTop"><i class="bi bi-chevron-up"></i></button>
+
+<!-- Botones flotantes de redes sociales -->
+<div class="social-float">
+  <a href="https://wa.me/573017016473?text=Hola,%20me%20interesa%20un%20producto" target="_blank" class="sf-btn sf-wa" title="WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+  <a href="https://instagram.com" target="_blank" class="sf-btn sf-ig" title="Instagram">
+    <i class="bi bi-instagram"></i>
+  </a>
+  <a href="https://facebook.com" target="_blank" class="sf-btn sf-fb" title="Facebook">
+    <i class="bi bi-facebook"></i>
+  </a>
+  <a href="https://twitter.com" target="_blank" class="sf-btn sf-tw" title="Twitter / X">
+    <i class="bi bi-twitter-x"></i>
+  </a>
+</div>
+
+<!-- Toast carrito (bonito) -->
+<div id="cartToastCustom" style="
+  display:none;
+  position:fixed;
+  top:85px;
+  right:20px;
+  z-index:9999;
+  background:#fff;
+  border-left:5px solid #27ae60;
+  border-radius:6px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.15);
+  padding:1rem 1.4rem 1rem 1rem;
+  min-width:280px;
+  max-width:340px;
+  animation: slideInRight 0.35s ease;
+">
+  <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+    <div style="background:#27ae60;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+      <i class="bi bi-cart-check-fill" style="color:#fff;font-size:1.1rem;"></i>
+    </div>
+    <div style="flex:1;">
+      <div style="font-weight:700;font-size:0.82rem;color:#27ae60;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:0.2rem;">¡Añadido al carrito!</div>
+      <div id="cartToastText" style="font-size:0.9rem;color:#3a2a1a;line-height:1.4;"></div>
+    </div>
+    <button onclick="document.getElementById('cartToastCustom').style.display='none'" style="background:none;border:none;color:#aaa;font-size:1.1rem;cursor:pointer;padding:0;line-height:1;margin-left:0.3rem;">✕</button>
+  </div>
+</div>
+
+<!-- Toast genérico (errores/validaciones) -->
+<div class="toast-container">
+  <div id="toastMsg" class="toast align-items-center text-white border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body" id="toastText"></div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal detalle de producto -->
+<div class="modal fade" id="productModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle">Detalle del Producto</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-0">
+        <div class="row g-0">
+          <div class="col-md-5">
+            <!-- Mini-slider del modal -->
+            <div class="modal-slider-wrap">
+              <div id="modalSlider" class="prod-slider" style="height:300px;">
+                <!-- slides inyectadas por JS -->
+              </div>
+            </div>
+          </div>
+          <div class="col-md-7 p-4">
+            <span class="product-badge position-static d-inline-block mb-2" id="modalBadge">Categoría</span>
+            <h4 style="font-family:'Playfair Display',serif;color:var(--cafe-oscuro);" id="modalName">Nombre</h4>
+            <div class="modal-price mb-3" id="modalPrice">$0</div>
+            <p style="font-size:0.88rem;color:var(--gris-texto);line-height:1.7;" id="modalDesc">Descripción</p>
+            <hr style="border-color:var(--crema-oscuro);">
+            <div class="d-flex gap-2 flex-wrap">
+              <button onclick="solicitarProductoWA()" class="btn-primary-custom" data-bs-dismiss="modal" style="font-size:0.78rem;padding:0.6rem 1.4rem;border:none;cursor:pointer;">
+                <i class="bi bi-whatsapp me-1"></i>Solicitar Producto
+              </button>
+              <button type="button" class="btn-close-custom" data-bs-dismiss="modal" style="background:var(--crema-oscuro);border:none;color:var(--cafe-oscuro);border-radius:2px;padding:0.6rem 1.2rem;font-size:0.82rem;font-weight:700;cursor:pointer;">
+                Cerrar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════ MODAL CARRITO ══════════════════════════ -->
+<div class="modal fade" id="cartModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header" style="background:var(--cafe-oscuro);border:none;">
+        <h5 class="modal-title" style="font-family:'Playfair Display',serif;color:var(--crema);">
+          <i class="bi bi-cart3 me-2" style="color:var(--naranja);"></i>Tu Carrito
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="cartModalBody" style="background:var(--crema);padding:1.5rem;">
+        <p class="text-center py-4" style="color:var(--gris-texto);">Tu carrito está vacío.</p>
+      </div>
+      <div class="modal-footer" style="background:var(--crema);border-top:1px solid var(--crema-oscuro);">
+        <button type="button" class="btn-outline-custom" data-bs-dismiss="modal" style="font-size:0.8rem;padding:0.5rem 1.2rem;">
+          Seguir comprando
+        </button>
+        <button id="btnSendWhatsapp" onclick="sendToWhatsapp()" style="display:none;background:#25D366;border:none;color:#fff;border-radius:2px;padding:0.55rem 1.4rem;font-weight:700;font-size:0.85rem;letter-spacing:0.04em;cursor:pointer;">
+          <i class="bi bi-whatsapp me-2"></i>Enviar pedido por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
